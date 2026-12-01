@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.7.0
+rootdir: /Users/daryaborodinova/Desktop/auto
+plugins: playwright-0.10.0
+collected 1 item
+
+tests/test_locators.py F                                                 [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_strict_mode[chromium] __________________________
+tests/test_locators.py:6: in test_strict_mode
+    page.get_by_role("button", name="Save for later").click()
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/sync_api/_generated.py:11045: in click
+    self._sync(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/locator.py:222: in click
+    return await self._frame.click(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/frame.py:587: in click
+    return await self._channel.click(
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:387: in finish
+    raise e from None
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.click: Error: strict mode violation: get_by_role("button", name="Save for later") resolved to 60 elements:
+E       1) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_role("group", name="Discount –35%. A Selfish").get_by_test_id("art__postponeButton--unLiked")
+E       2) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_role("group", name="Discount –50%. The old man").get_by_test_id("art__postponeButton--unLiked")
+E       3) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_role("group", name="Discount –50%. Of Mice and").get_by_test_id("art__postponeButton--unLiked")
+E       4) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_role("group", name="Discount –50%. 1984. George").get_by_test_id("art__postponeButton--unLiked")
+E       5) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_role("group", name="Discount –35%. Island of").get_by_test_id("art__postponeButton--unLiked")
+E       6) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka get_by_test_id("art__postponeButton--unLiked").nth(5)
+E       7) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka locator("div:nth-child(7) > .oRc1fa_content > div > .oRc1fa_content__image > .oRc1fa_content__rightTop > .lBE9HW_button").first
+E       8) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka locator("div:nth-child(8) > .oRc1fa_content > div > .oRc1fa_content__image > .oRc1fa_content__rightTop > .lBE9HW_button").first
+E       9) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka locator("div:nth-child(9) > .oRc1fa_content > div > .oRc1fa_content__image > .oRc1fa_content__rightTop > .lBE9HW_button").first
+E       10) <button type="button" aria-pressed="false" aria-label="Save for later" data-testid="art__postponeButton--unLiked" class="lBE9HW_button lBE9HW_button_wishlistAdd">…</button> aka locator("div:nth-child(10) > .oRc1fa_content > div > .oRc1fa_content__image > .oRc1fa_content__rightTop > .lBE9HW_button").first
+E       ...
+E   
+E   Call log:
+E     - waiting for get_by_role("button", name="Save for later")
+=========================== short test summary info ============================
+FAILED tests/test_locators.py::test_strict_mode[chromium] - playwright._impl....
+============================== 1 failed in 6.73s ===============================
